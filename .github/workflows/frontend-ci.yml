@@ -1,0 +1,35 @@
+name: Check website
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check website entry points
+        run: test -s web/index.html && test -s web/app/index.html
+      - name: Report homepage size to Run Beacon
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        env:
+          BEACON_BUILD_WRITER: ${{ secrets.BEACON_BUILD_WRITER }}
+        run: |
+          if [ -z "$BEACON_BUILD_WRITER" ]; then
+            echo "::notice::Set BEACON_BUILD_WRITER to enable build reporting"
+            exit 0
+          fi
+          jq -n --arg branch "$GITHUB_REF_NAME" --arg commit "$GITHUB_SHA" \
+            --arg run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --argjson size "$(wc -c < web/index.html)" \
+            '{runs:[{branch:$branch,commit:$commit,runId:$run,metrics:{"homepage.size":$size},units:{"homepage.size":"bytes"}}]}' |
+            curl -fsS --max-time 10 https://app.runbeacon.dev/api/v1/runs \
+              -H "Authorization: Bearer $BEACON_BUILD_WRITER" \
+              -H 'Content-Type: application/json' --data-binary @- |
+            jq -e '.results[0].status | . == "accepted" or . == "duplicate"'
