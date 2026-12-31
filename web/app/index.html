@@ -35,7 +35,7 @@
             script.src = 'https://runbeacon.dev/v1/beacon.js';
             script.referrerPolicy = 'no-referrer';
             script.onload = () => {
-              window.beacon?.init({site: '7467c6b8-1740-4f30-aa0a-a216ee718f52', capture: false, context: false});
+              window.beacon?.init({site: '7467c6b8-1740-4f30-aa0a-a216ee718f52', capture: {pageviews: false, markedClicks: true, outboundLinks: true, downloads: false}, context: false});
               window.beacon?.page(undefined, {path: '/app/'});
             };
             document.head.appendChild(script);
@@ -55,7 +55,7 @@
                 <!-- Main menu buttons -->
                 <div id="mainMenuButtonsContainer">
                     <img id="mainMenuPlayButton" class="mainMenuOrangeButton" src="./resources/images/buttons/mainMenu/mainMenuPlayButton.png" />
-                    <img id="mainMenuWindowsStoreButton" class="mainMenuOrangeButton" src="./resources/images/buttons/mainMenu/mainMenuWindowsStoreButton.png" />
+                    <img id="mainMenuWindowsStoreButton" data-beacon="outbound_click" data-beacon-destination="apps.microsoft.com" class="mainMenuOrangeButton" src="./resources/images/buttons/mainMenu/mainMenuWindowsStoreButton.png" />
                 </div>
             </div>
 
@@ -151,7 +151,7 @@
             <div class="gameOverlayMenuButtons">
                 <input id="startFiveLetterGameButton" type="button" value="5" />
                 <input id="startSixLetterGameButton" type="button" value="6" />
-                <input id="startSevenLetterGameButton" type="button" value="7 (download only)" />
+                <input id="startSevenLetterGameButton" data-beacon="outbound_click" data-beacon-destination="apps.microsoft.com" type="button" value="7 (download only)" />
             </div>
         </div>
 
@@ -159,7 +159,7 @@
         <div id="pauseMenu" class="gameOverlayMenu">
             <p class="gameOverlayMenuTitle">Game Paused</p>
             <div class="gameOverlayMenuButtons">
-                <input class="downloadGameButton" type="button" value="Download Game" />
+                <input class="downloadGameButton" data-beacon="outbound_click" data-beacon-destination="apps.microsoft.com" type="button" value="Download Game" />
                 <input id="resumeGameButton" type="button" value="Resume" />
             </div>
         </div>
@@ -168,7 +168,7 @@
         <div id="gameOverMenu" class="gameOverlayMenu">
             <p class="gameOverlayMenuTitle">Game Over</p>
             <div class="gameOverlayMenuButtons">
-                <input class="downloadGameButton" type="button" value="Download Game" />
+                <input class="downloadGameButton" data-beacon="outbound_click" data-beacon-destination="apps.microsoft.com" type="button" value="Download Game" />
                 <input class="exitButton" type="button" value="Exit" />
             </div>
         </div>
@@ -177,7 +177,7 @@
         <div id="nextRoundMenu" class="gameOverlayMenu">
             <p class="gameOverlayMenuTitle">You got it!</p>
             <div class="gameOverlayMenuButtons">
-                <input class="downloadGameButton" type="button" value="Download Game" />
+                <input class="downloadGameButton" data-beacon="outbound_click" data-beacon-destination="apps.microsoft.com" type="button" value="Download Game" />
                 <input id="nextRoundButton" type="button" value="Next Round" />
             </div>
         </div>
