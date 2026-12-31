@@ -28,6 +28,19 @@
         <link type="text/css" rel="stylesheet" href="./css/default.css" />
         <link type="text/css" rel="stylesheet" href="./css/mainMenu.css" />
         <link type="text/css" rel="stylesheet" href="./css/gameBoard.css" />
+
+        <script>
+          if (location.origin === 'https://rusticcitrus.com') {
+            const script = document.createElement('script');
+            script.src = 'https://runbeacon.dev/v1/beacon.js';
+            script.referrerPolicy = 'no-referrer';
+            script.onload = () => {
+              window.beacon?.init({site: '7467c6b8-1740-4f30-aa0a-a216ee718f52', capture: false, context: false});
+              window.beacon?.page(undefined, {path: '/app/'});
+            };
+            document.head.appendChild(script);
+          }
+        </script>
     </head>
 
     <body>
